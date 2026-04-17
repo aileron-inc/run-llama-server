@@ -1,0 +1,18 @@
+[env]
+MODEL = "hhao/qwen2.5-coder-tools"
+PORT = "11434"
+
+[tasks.pull]
+run = "ollama pull {{env.MODEL}}:14b"
+
+[tasks."pull:7b"]
+run = "ollama pull {{env.MODEL}}:7b"
+
+[tasks."pull:32b"]
+run = "ollama pull {{env.MODEL}}:32b"
+
+[tasks.list]
+run = "ollama list"
+
+[tasks.chat]
+run = "curl -s http://localhost:{{env.PORT}}/v1/chat/completions -H 'Content-Type: application/json' -d '{\"model\":\"{{env.MODEL}}:14b\",\"messages\":[{\"role\":\"user\",\"content\":\"Hello\"}]}' | jq"
